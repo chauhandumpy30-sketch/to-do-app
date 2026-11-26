@@ -68,6 +68,7 @@ git push -u origin main
    | `NODE_ENV` | `production` |
    | `DATABASE_URL` | *your Neon connection string from Step 2* |
    | `JWT_SECRET` | *a long random string you invent* |
+   | `GEMINI_API_KEY` | *your Gemini key from https://aistudio.google.com/apikey (enables AI Smart Task Creator)* |
    | `CLIENT_URL` | *your Vercel URL — fill in after Step 5, e.g. `https://taskflow.vercel.app`* |
 
 4. **Create Web Service** → wait for deploy → note your URL, e.g.
@@ -115,6 +116,8 @@ git push
 | Login `admin@taskflow.dev` / `admin123` | Admin dashboard |
 | Login `alex.morgan@taskflow.dev` / `taskflow2026` | User dashboard with seeded tasks |
 | Create / edit / complete a task | Works and persists |
+| Sidebar → **Smart Create** → type an instruction → Generate | Editable task previews appear |
+| **Confirm & Save** on the previews | Tasks saved and visible in My Tasks |
 | Reload a deep link (e.g. `/tasks`) | Works (SPA rewrite) |
 
 ---
@@ -126,6 +129,8 @@ git push
 | Vercel site shows HTML for `/api/...` calls | `vercel.json` destination still has the placeholder — Step 4 |
 | `password authentication failed for user` in Render logs | `DATABASE_URL` wrong, or you ran `initDb.js` against a different DB — Step 2 |
 | CORS error in browser console | `CLIENT_URL` in Render must exactly match the Vercel URL (https, no trailing slash) |
+| Smart Create shows "AI is not configured" | `GEMINI_API_KEY` missing in Render env → add it → Render redeploys |
+| `column "due_time" does not exist` | Re-run Step 2 (`initDb.js`) — it applies the safe `ALTER TABLE` from `schema.sql` |
 | Render cold starts feel slow | Free tier sleeps; upgrade to Starter ($7/mo) to remove |
 | Data disappeared | Free-tier DBs may pause; Neon dashboard → check project status |
 
