@@ -54,6 +54,7 @@ CREATE TABLE IF NOT EXISTS tasks (
     status VARCHAR(20) DEFAULT 'Pending',
     priority VARCHAR(20) DEFAULT 'Medium',
     due_date DATE,
+    due_time TIME,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
@@ -70,6 +71,7 @@ CREATE TABLE IF NOT EXISTS tasks (
 
 -- Safe migrations for existing tasks table
 ALTER TABLE tasks ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE tasks ADD COLUMN IF NOT EXISTS due_time TIME;
 
 -- 4. PERFORMANCE INDEXES
 CREATE INDEX IF NOT EXISTS idx_tasks_user_id ON tasks(user_id);

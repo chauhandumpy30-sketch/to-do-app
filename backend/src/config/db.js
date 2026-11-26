@@ -309,6 +309,7 @@ function handleMemoryQuery(text, params = []) {
       status: params[4] || 'Pending',
       priority: params[5] || 'Medium',
       due_date: params[6] || null,
+      due_time: params[7] || null,
       created_at: new Date(),
       updated_at: new Date(),
       category_name: 'Work',
@@ -346,6 +347,7 @@ function handleMemoryQuery(text, params = []) {
           if (col === 'status') task.status = val;
           if (col === 'priority') task.priority = val;
           if (col === 'due_date') task.due_date = val;
+          if (col === 'due_time') task.due_time = val;
           if (col === 'category_id') task.category_id = val;
         }
       }

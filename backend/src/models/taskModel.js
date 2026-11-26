@@ -14,12 +14,22 @@ function formatDate(dateVal) {
   return '';
 }
 
+function formatTime(timeVal) {
+  if (!timeVal) return '';
+  if (typeof timeVal === 'string') return timeVal.slice(0, 5); // 'HH:MM:SS' → 'HH:MM'
+  if (timeVal instanceof Date) {
+    return `${String(timeVal.getHours()).padStart(2, '0')}:${String(timeVal.getMinutes()).padStart(2, '0')}`;
+  }
+  return '';
+}
+
 function mapTaskRow(row) {
   return {
     id: String(row.id),
     title: row.title,
     description: row.description || '',
     dueDate: formatDate(row.due_date),
+    dueTime: formatTime(row.due_time),
     priority: row.priority,
     category: row.category_name || 'Other',
     status: row.status,
@@ -38,7 +48,7 @@ const taskModel = {
   async findByUserId(userId, filters = {}) {
     let query = `
       SELECT t.id, t.user_id, t.category_id, t.title, t.description, t.status, t.priority,
-             t.due_date, t.created_at, t.updated_at,
+             t.due_date, t.due_time, t.created_at, t.updated_at,
              c.name AS category_name
       FROM tasks t
       LEFT JOIN categories c ON t.category_id = c.id
@@ -88,7 +98,7 @@ const taskModel = {
   async findById(id, userId = null) {
     let query = `
       SELECT t.id, t.user_id, t.category_id, t.title, t.description, t.status, t.priority,
-             t.due_date, t.created_at, t.updated_at,
+             t.due_date, t.due_time, t.created_at, t.updated_at,
              c.name AS category_name,
              u.name AS user_name, u.full_name AS user_full_name, u.email AS user_email, u.avatar AS user_avatar
       FROM tasks t
@@ -105,12 +115,12 @@ const taskModel = {
     return result.rows[0] ? mapTaskRow(result.rows[0]) : null;
   },
 
-  async create({ userId, categoryId, title, description, status = 'Pending', priority = 'Medium', dueDate }) {
+  async create({ userId, categoryId, title, description, status = 'Pending', priority = 'Medium', dueDate, dueTime = null }) {
     const result = await db.query(
-      `INSERT INTO tasks (user_id, category_id, title, description, status, priority, due_date)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)
-       RETURNING id, user_id, category_id, title, description, status, priority, due_date, created_at, updated_at`,
-      [userId, categoryId || null, title.trim(), description ? description.trim() : null, status, priority, dueDate || null]
+      `INSERT INTO tasks (user_id, category_id, title, description, status, priority, due_date, due_time)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+       RETURNING id, user_id, category_id, title, description, status, priority, due_date, due_time, created_at, updated_at`,
+      [userId, categoryId || null, title.trim(), description ? description.trim() : null, status, priority, dueDate || null, dueTime || null]
     );
 
     // Fetch complete joined record
@@ -141,6 +151,10 @@ const taskModel = {
     if (updates.dueDate !== undefined) {
       fields.push(`due_date = $${idx++}`);
       values.push(updates.dueDate || null);
+    }
+    if (updates.dueTime !== undefined) {
+      fields.push(`due_time = $${idx++}`);
+      values.push(updates.dueTime || null);
     }
     if (updates.categoryId !== undefined) {
       fields.push(`category_id = $${idx++}`);
@@ -217,7 +231,7 @@ const taskModel = {
   async getAllTasksForAdmin(filters = {}) {
     let query = `
       SELECT t.id, t.user_id, t.category_id, t.title, t.description, t.status, t.priority,
-             t.due_date, t.created_at, t.updated_at,
+             t.due_date, t.due_time, t.created_at, t.updated_at,
              c.name AS category_name,
              u.name AS user_name, u.full_name AS user_full_name, u.email AS user_email, u.avatar AS user_avatar
       FROM tasks t

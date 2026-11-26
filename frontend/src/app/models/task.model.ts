@@ -7,6 +7,7 @@ export interface Task {
   title: string;
   description?: string;
   dueDate: string; // YYYY-MM-DD format
+  dueTime?: string; // HH:MM 24-hour format (optional, from AI Smart Task Creator)
   priority: TaskPriority;
   category: TaskCategory;
   status: TaskStatus;

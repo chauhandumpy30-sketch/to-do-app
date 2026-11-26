@@ -11,6 +11,7 @@ import { AdminDashboardComponent } from './components/pages/admin-dashboard/admi
 import { AdminUsersComponent } from './components/pages/admin-users/admin-users.component';
 import { AdminTasksComponent } from './components/pages/admin-tasks/admin-tasks.component';
 import { AdminProgressComponent } from './components/pages/admin-progress/admin-progress.component';
+import { AiTaskCreatorComponent } from './components/pages/ai-task-creator/ai-task-creator.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
@@ -21,6 +22,7 @@ export const routes: Routes = [
   { path: 'dashboard', component: DashboardComponent, canActivate: [authGuard] },
   { path: 'tasks', component: TaskListComponent, canActivate: [authGuard] },
   { path: 'categories', component: CategoriesComponent, canActivate: [authGuard] },
+  { path: 'ai/create', component: AiTaskCreatorComponent, canActivate: [authGuard] },
   { path: 'settings', component: SettingsComponent, canActivate: [authGuard] },
 
   // Admin Portal Routes
