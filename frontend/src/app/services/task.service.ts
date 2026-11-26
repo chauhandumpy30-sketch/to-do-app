@@ -143,10 +143,7 @@ export class TaskService {
   }
 
   // API: Add Task (POST /api/tasks)
-  addTask(
-    taskData: Omit<Task, 'id' | 'createdAt' | 'completed'>,
-    options?: { silent?: boolean; onComplete?: (success: boolean) => void }
-  ): void {
+  addTask(taskData: Omit<Task, 'id' | 'createdAt' | 'completed'>): void {
     this.isLoading.set(true);
 
     const payload = {
@@ -162,21 +159,15 @@ export class TaskService {
       next: (res) => {
         if (res.task) {
           this.tasks.update((prev) => [res.task!, ...prev]);
-          if (!options?.silent) {
-            this.toastService.show(res.message || `Task "${res.task.title}" created successfully!`, 'success');
-          }
+          this.toastService.show(res.message || `Task "${res.task.title}" created successfully!`, 'success');
           this.closeModal();
         }
         this.isLoading.set(false);
-        options?.onComplete?.(Boolean(res.task));
       },
       error: (err) => {
         this.isLoading.set(false);
         const errMsg = err.error?.message || 'Failed to create task on backend.';
-        if (!options?.silent) {
-          this.toastService.show(errMsg, 'error');
-        }
-        options?.onComplete?.(false);
+        this.toastService.show(errMsg, 'error');
       },
     });
   }

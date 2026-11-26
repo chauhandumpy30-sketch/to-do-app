@@ -1,9 +1,7 @@
-import { Component, OnInit, effect, inject, signal } from '@angular/core';
+import { Component, OnInit, effect, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TaskService } from '../../../services/task.service';
-import { AiService, PrioritySuggestion } from '../../../services/ai.service';
-import { ToastService } from '../../../services/toast.service';
 import { TaskPriority, TaskCategory, TaskStatus } from '../../../models/task.model';
 
 @Component({
@@ -73,31 +71,9 @@ import { TaskPriority, TaskCategory, TaskStatus } from '../../../models/task.mod
 
               <!-- Description -->
               <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <label class="block text-xs font-bold text-gray-700">
-                    Description <span class="text-gray-400 font-normal">(Optional)</span>
-                  </label>
-                  <button
-                    type="button"
-                    (click)="generateAiDescription()"
-                    [disabled]="aiDescriptionLoading()"
-                    class="flex items-center gap-1 text-[11px] font-bold text-[#5243E4] hover:text-[#4332D4] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                    title="Generate a structured description with AI"
-                  >
-                    @if (aiDescriptionLoading()) {
-                      <svg class="w-3 h-3 animate-spin" fill="none" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle>
-                        <path fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" class="opacity-75"></path>
-                      </svg>
-                      <span>Generating...</span>
-                    } @else {
-                      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                      </svg>
-                      <span>Generate with AI</span>
-                    }
-                  </button>
-                </div>
+                <label class="block text-xs font-bold text-gray-700 mb-1.5">
+                  Description <span class="text-gray-400 font-normal">(Optional)</span>
+                </label>
                 <textarea
                   formControlName="description"
                   rows="3"
@@ -120,29 +96,7 @@ import { TaskPriority, TaskCategory, TaskStatus } from '../../../models/task.mod
 
                 <!-- Priority -->
                 <div>
-                  <div class="flex items-center justify-between mb-1.5">
-                    <label class="block text-xs font-bold text-gray-700">Priority</label>
-                    <button
-                      type="button"
-                      (click)="suggestPriority()"
-                      [disabled]="aiPriorityLoading()"
-                      class="flex items-center gap-1 text-[11px] font-bold text-[#5243E4] hover:text-[#4332D4] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                      title="Let AI recommend a priority"
-                    >
-                      @if (aiPriorityLoading()) {
-                        <svg class="w-3 h-3 animate-spin" fill="none" viewBox="0 0 24 24">
-                          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle>
-                          <path fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" class="opacity-75"></path>
-                        </svg>
-                        <span>Analyzing...</span>
-                      } @else {
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                        <span>AI Suggest</span>
-                      }
-                    </button>
-                  </div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1.5">Priority</label>
                   <div class="flex items-center gap-1.5">
                     @for (p of priorityOptions; track p) {
                       <button
@@ -161,38 +115,6 @@ import { TaskPriority, TaskCategory, TaskStatus } from '../../../models/task.mod
                   </div>
                 </div>
               </div>
-
-              <!-- AI Priority Suggestion Banner -->
-              @if (prioritySuggestion(); as sug) {
-                <div class="rounded-xl border border-purple-200 bg-[#FAF9FF] p-3.5 space-y-2 animate-in fade-in duration-150">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <p class="text-xs font-bold text-[#5243E4] flex items-center gap-1.5">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                      </svg>
-                      AI suggests: {{ sug.priority }} priority
-                    </p>
-                    <div class="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        (click)="acceptPriority()"
-                        class="px-3 py-1 text-[11px] font-bold text-white bg-[#5243E4] hover:bg-[#4332D4] rounded-lg transition-colors cursor-pointer"
-                      >
-                        Accept
-                      </button>
-                      <button
-                        type="button"
-                        (click)="rejectPriority()"
-                        class="px-3 py-1 text-[11px] font-semibold text-gray-600 bg-white border border-gray-200 hover:bg-gray-50 rounded-lg transition-colors cursor-pointer"
-                      >
-                        Reject
-                      </button>
-                    </div>
-                  </div>
-                  <p class="text-[11px] text-gray-600 leading-relaxed">{{ sug.reason }}</p>
-                  <p class="text-[11px] text-gray-500 italic leading-relaxed">{{ sug.recommendation }}</p>
-                </div>
-              }
 
               <!-- Category & Status Grid -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
@@ -248,17 +170,10 @@ import { TaskPriority, TaskCategory, TaskStatus } from '../../../models/task.mod
 })
 export class TaskFormModalComponent implements OnInit {
   taskService = inject(TaskService);
-  aiService = inject(AiService);
-  private toastService = inject(ToastService);
   private fb = inject(FormBuilder);
 
   taskForm!: FormGroup;
   submitted = false;
-
-  // AI feature state
-  aiDescriptionLoading = signal(false);
-  aiPriorityLoading = signal(false);
-  prioritySuggestion = signal<PrioritySuggestion | null>(null);
 
   priorityOptions: TaskPriority[] = ['Low', 'Medium', 'High'];
   categoryOptions: TaskCategory[] = ['Work', 'Personal', 'Study', 'Other'];
@@ -282,9 +197,6 @@ export class TaskFormModalComponent implements OnInit {
 
       if (isOpen) {
         this.submitted = false;
-        this.prioritySuggestion.set(null);
-        this.aiDescriptionLoading.set(false);
-        this.aiPriorityLoading.set(false);
         if (task) {
           this.taskForm.patchValue({
             title: task.title,
@@ -353,82 +265,6 @@ export class TaskFormModalComponent implements OnInit {
 
   onClose(): void {
     this.taskService.closeModal();
-  }
-
-  /* ------------------------- AI-assisted features ------------------------- */
-
-  generateAiDescription(): void {
-    const title = (this.taskForm.value.title || '').trim();
-    if (title.length < 2) {
-      this.toastService.show('Enter a task title first, then generate a description', 'warning');
-      return;
-    }
-
-    this.aiDescriptionLoading.set(true);
-    this.aiService.taskDescription(title, this.taskForm.value.category).subscribe({
-      next: (res) => {
-        this.aiDescriptionLoading.set(false);
-        const parts: string[] = [res.description];
-        if (res.objectives?.length) {
-          parts.push('', 'Objectives:', ...res.objectives.map((o) => `- ${o}`));
-        }
-        if (res.steps?.length) {
-          parts.push('', 'Steps:', ...res.steps.map((s) => `- ${s}`));
-        }
-        this.taskForm.patchValue({ description: parts.join('\n') });
-        this.toastService.show('Description generated — review and edit before saving', 'success');
-      },
-      error: (err) => {
-        this.aiDescriptionLoading.set(false);
-        this.toastService.show(this.aiService.errorMessage(err), 'error');
-      },
-    });
-  }
-
-  suggestPriority(): void {
-    const title = (this.taskForm.value.title || '').trim();
-    if (title.length < 2) {
-      this.toastService.show('Enter a task title first to get a priority suggestion', 'warning');
-      return;
-    }
-
-    this.aiPriorityLoading.set(true);
-    this.prioritySuggestion.set(null);
-    this.aiService
-      .taskPriority({
-        title,
-        description: this.taskForm.value.description || '',
-        dueDate: this.taskForm.value.dueDate || '',
-        currentPriority: this.taskForm.value.priority,
-      })
-      .subscribe({
-        next: (res) => {
-          this.aiPriorityLoading.set(false);
-          this.prioritySuggestion.set(res.suggestion);
-        },
-        error: (err) => {
-          this.aiPriorityLoading.set(false);
-          this.toastService.show(this.aiService.errorMessage(err), 'error');
-        },
-      });
-  }
-
-  acceptPriority(): void {
-    const sug = this.prioritySuggestion();
-    if (!sug) return;
-    this.taskForm.patchValue({ priority: sug.priority });
-    this.prioritySuggestion.set(null);
-    this.toastService.show(
-      this.isEditing
-        ? `Priority set to ${sug.priority} — click "Save Changes" to apply`
-        : `Priority set to ${sug.priority}`,
-      'success'
-    );
-  }
-
-  rejectPriority(): void {
-    this.prioritySuggestion.set(null);
-    this.toastService.show('Suggestion dismissed', 'info');
   }
 }
 

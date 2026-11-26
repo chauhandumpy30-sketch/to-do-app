@@ -2,7 +2,6 @@ import { Component, Input, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Task, TaskStatus } from '../../../models/task.model';
 import { TaskService } from '../../../services/task.service';
-import { AiService } from '../../../services/ai.service';
 import { PriorityBadgeComponent } from '../priority-badge/priority-badge.component';
 import { StatusBadgeComponent } from '../status-badge/status-badge.component';
 import { CategoryBadgeComponent } from '../category-badge/category-badge.component';
@@ -62,16 +61,6 @@ import { FormatDueDatePipe } from '../../../pipes/time-ago.pipe';
 
             <!-- Actions Toolbar -->
             <div class="flex items-center gap-1 shrink-0 self-end sm:self-auto pt-1 sm:pt-0 opacity-80 sm:opacity-0 group-hover:opacity-100 transition-opacity">
-              <button
-                type="button"
-                (click)="onAiBreakdown()"
-                class="p-1.5 text-gray-400 hover:text-[#5243E4] hover:bg-purple-50 rounded-lg transition-colors cursor-pointer"
-                title="Break down into subtasks with AI"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                </svg>
-              </button>
               <button
                 type="button"
                 (click)="onEdit()"
@@ -156,7 +145,6 @@ export class TaskCardComponent {
   @Input({ required: true }) task!: Task;
 
   private taskService = inject(TaskService);
-  private aiService = inject(AiService);
 
   get isOverdue(): boolean {
     return this.taskService.isOverdue(this.task);
@@ -176,10 +164,6 @@ export class TaskCardComponent {
 
   onDelete(): void {
     this.taskService.deleteTask(this.task.id);
-  }
-
-  onAiBreakdown(): void {
-    this.aiService.openBreakdown(this.task);
   }
 }
 

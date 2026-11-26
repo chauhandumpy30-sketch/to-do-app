@@ -14,7 +14,6 @@
 - A [Vercel](https://vercel.com) account (free Hobby tier)
 - A [Render](https://render.com) account (free Starter tier)
 - A [Neon](https://neon.tech) account (free tier)
-- Your Gemini API key (https://aistudio.google.com/apikey)
 
 ---
 
@@ -69,8 +68,6 @@ git push -u origin main
    | `NODE_ENV` | `production` |
    | `DATABASE_URL` | *your Neon connection string from Step 2* |
    | `JWT_SECRET` | *a long random string you invent* |
-   | `GEMINI_API_KEY` | *your Gemini key* |
-   | `XAI_API_KEY` | *(optional) your xAI key* |
    | `CLIENT_URL` | *your Vercel URL — fill in after Step 5, e.g. `https://taskflow.vercel.app`* |
 
 4. **Create Web Service** → wait for deploy → note your URL, e.g.
@@ -117,11 +114,8 @@ git push
 | Open your Vercel URL | Login page loads |
 | Login `admin@taskflow.dev` / `admin123` | Admin dashboard |
 | Login `alex.morgan@taskflow.dev` / `taskflow2026` | User dashboard with seeded tasks |
-| Sidebar → **AI Assistant** | Ask a question → live Gemini reply |
-| Sidebar → **Smart Planner** | Generates a schedule from your tasks |
-| Task card → ⚡ | AI breakdown works |
-| Create Task → *Generate with AI* / *AI Suggest* | Description & priority suggestions |
-| Reload a deep link (e.g. `/ai/assistant`) | Works (SPA rewrite) |
+| Create / edit / complete a task | Works and persists |
+| Reload a deep link (e.g. `/tasks`) | Works (SPA rewrite) |
 
 ---
 
@@ -131,9 +125,7 @@ git push
 |---|---|
 | Vercel site shows HTML for `/api/...` calls | `vercel.json` destination still has the placeholder — Step 4 |
 | `password authentication failed for user` in Render logs | `DATABASE_URL` wrong, or you ran `initDb.js` against a different DB — Step 2 |
-| AI says "not configured" | `GEMINI_API_KEY` missing in Render env → add it → Render redeployes |
 | CORS error in browser console | `CLIENT_URL` in Render must exactly match the Vercel URL (https, no trailing slash) |
-| "No pending tasks to plan" | Normal — that account has no pending tasks |
 | Render cold starts feel slow | Free tier sleeps; upgrade to Starter ($7/mo) to remove |
 | Data disappeared | Free-tier DBs may pause; Neon dashboard → check project status |
 

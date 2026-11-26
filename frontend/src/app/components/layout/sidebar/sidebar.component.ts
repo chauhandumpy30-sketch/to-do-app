@@ -101,42 +101,6 @@ import { TaskCategory } from '../../../models/task.model';
             </span>
           </a>
 
-          <!-- AI Assistant -->
-          <a
-            routerLink="/ai/assistant"
-            routerLinkActive="bg-purple-50 text-[#5243E4] font-bold"
-            (click)="onNavClick()"
-            class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
-          >
-            <div class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 text-[#5243E4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
-              </svg>
-              <span>AI Assistant</span>
-            </div>
-            <span class="text-[9px] px-1.5 py-0.5 rounded-full font-bold bg-gradient-to-r from-[#5243E4] to-purple-500 text-white">
-              AI
-            </span>
-          </a>
-
-          <!-- Smart Planner -->
-          <a
-            routerLink="/ai/planner"
-            routerLinkActive="bg-purple-50 text-[#5243E4] font-bold"
-            (click)="onNavClick()"
-            class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
-          >
-            <div class="flex items-center gap-2.5">
-              <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-              </svg>
-              <span>Smart Planner</span>
-            </div>
-            <span class="text-[9px] px-1.5 py-0.5 rounded-full font-bold bg-emerald-50 text-emerald-600 border border-emerald-100">
-              AI
-            </span>
-          </a>
-
           <!-- Categories -->
           <a
             routerLink="/categories"

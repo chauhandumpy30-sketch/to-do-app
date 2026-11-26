@@ -7,7 +7,6 @@ import { HeaderComponent } from './components/layout/header/header.component';
 import { AdminSidebarComponent } from './components/layout/admin-sidebar/admin-sidebar.component';
 import { AdminHeaderComponent } from './components/layout/admin-header/admin-header.component';
 import { TaskFormModalComponent } from './components/tasks/task-form-modal/task-form-modal.component';
-import { AiBreakdownModalComponent } from './components/tasks/ai-breakdown-modal/ai-breakdown-modal.component';
 import { ToastComponent } from './components/layout/toast/toast.component';
 
 @Component({
@@ -21,7 +20,6 @@ import { ToastComponent } from './components/layout/toast/toast.component';
     AdminSidebarComponent,
     AdminHeaderComponent,
     TaskFormModalComponent,
-    AiBreakdownModalComponent,
     ToastComponent,
   ],
   templateUrl: './app.html',
